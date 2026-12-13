@@ -10,6 +10,10 @@
   const $ = id => document.getElementById(id);
   let currentUser = null;
   let lastReportRows = [];
+  let cachedDrivers = [];
+let liveMap = null;
+let liveMarkers = {};
+let trackingTimer = null;
 
   // -----------------------------
   // COMMON FUNCTIONS
@@ -77,6 +81,14 @@
     if ($("dashboard")) $("dashboard").classList.remove("hidden");
 
     await refresh();
+    initializeLiveMap();
+await loadLiveTracking();
+
+if (trackingTimer) clearInterval(trackingTimer);
+
+trackingTimer = setInterval(() => {
+  loadLiveTracking();
+}, 10000);
   }
 
   if ($("loginBtn")) {
@@ -148,6 +160,7 @@
     }
 
     const rows = drivers || [];
+    cachedDrivers = rows;
 
     const activeDrivers = rows.filter(driver =>
       driver.is_active !== false &&
@@ -381,6 +394,114 @@ return `
     });
   }
 
+  
+// -----------------------------
+// LIVE DRIVER TRACKING
+// -----------------------------
+
+function initializeLiveMap() {
+  if (liveMap || !window.L || !$("liveMap")) return;
+
+  liveMap = L.map("liveMap").setView([7.8731, 80.7718], 8);
+
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: "&copy; OpenStreetMap contributors"
+  }).addTo(liveMap);
+}
+
+async function loadLiveTracking() {
+  if (!currentUser) return;
+
+  initializeLiveMap();
+
+  const list = $("liveDriverList");
+  const status = $("trackingMessage");
+
+  if (!liveMap || !list) return;
+
+  const { data: points, error } = await sb
+    .from("location_points")
+    .select("driver_id, latitude, longitude, recorded_at")
+    .order("recorded_at", { ascending: false })
+    .limit(1000);
+
+  if (error) {
+    if (status) {
+      status.textContent = "Tracking Error: " + error.message;
+    }
+    return;
+  }
+
+  const latest = new Map();
+
+  (points || []).forEach(point => {
+    if (!latest.has(point.driver_id)) {
+      latest.set(point.driver_id, point);
+    }
+  });
+
+  const drivers = cachedDrivers || [];
+  const bounds = [];
+
+  list.innerHTML = drivers.map(driver => {
+    const point = latest.get(driver.id);
+    const name = driver.profiles?.full_name || "Unknown Driver";
+
+    if (!point) {
+      return `
+        <p>
+          <b>${esc(name)}</b> -
+          <span style="color:orange">No GPS Location</span>
+        </p>
+      `;
+    }
+
+    const lat = Number(point.latitude);
+    const lng = Number(point.longitude);
+
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+      return `<p>${esc(name)} - Invalid GPS data</p>`;
+    }
+
+    bounds.push([lat, lng]);
+
+    if (!liveMarkers[driver.id]) {
+      liveMarkers[driver.id] = L.marker([lat, lng])
+        .addTo(liveMap)
+        .bindPopup("");
+    } else {
+      liveMarkers[driver.id].setLatLng([lat, lng]);
+    }
+
+    liveMarkers[driver.id].setPopupContent(`
+      <b>${esc(name)}</b><br>
+      Last update: ${esc(formatDate(point.recorded_at))}
+    `);
+
+    return `
+      <p>
+        <b>${esc(name)}</b> -
+        <span style="color:#20c878">GPS Available</span><br>
+        Last update: ${esc(formatDate(point.recorded_at))}
+      </p>
+    `;
+  }).join("");
+
+  // Remove markers for drivers without a current location.
+  Object.keys(liveMarkers).forEach(id => {
+    if (!latest.has(id)) {
+      liveMap.removeLayer(liveMarkers[id]);
+      delete liveMarkers[id];
+    }
+  });
+
+  if (bounds.length) {
+    liveMap.fitBounds(bounds, { padding: [30, 30], maxZoom: 15 });
+    if (status) status.textContent = "Driver locations updated.";
+  } else {
+    if (status) status.textContent = "No GPS locations received yet.";
+  }
+}
   // -----------------------------
   // LOAD DELIVERIES
   // -----------------------------
