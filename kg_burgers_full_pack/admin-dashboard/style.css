@@ -1,0 +1,311 @@
+
+:root {
+  font-family: Arial, sans-serif;
+  color: #f5f5f5;
+  background: #101010;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #101010;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 5%;
+  background: #050505;
+  border-bottom: 2px solid #e0b323;
+}
+
+header img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+header h1 {
+  margin: 0;
+  color: #f1c232;
+}
+
+header p {
+  margin: 4px 0;
+  color: #bbb;
+}
+
+main {
+  max-width: 1200px;
+  margin: 28px auto;
+  padding: 0 16px;
+}
+
+.panel {
+  background: #1c1c1c;
+  border: 1px solid #383838;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 18px 0;
+}
+
+.panel h2,
+.panel h3 {
+  color: #f1c232;
+  margin-top: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Dashboard toolbar */
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+/* Dashboard statistics */
+
+.stats {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
+.stats article {
+  flex: 1;
+  min-width: 150px;
+  background: #242424;
+  padding: 18px;
+  border-radius: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.stats b {
+  font-size: 28px;
+  color: #f1c232;
+}
+
+.stats span {
+  color: #bbb;
+}
+
+/* Forms */
+
+.formgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 6px 0;
+  background: #111;
+  color: #fff;
+  border: 1px solid #555;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #e2b52b;
+}
+
+input:disabled,
+select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Buttons */
+
+button {
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 7px;
+  background: #e2b52b;
+  color: #111;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #ffd84d;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Deactivate driver button */
+
+.deactivateDriver {
+  background: #a83232;
+  color: #fff;
+  padding: 8px 12px;
+}
+
+.deactivateDriver:hover {
+  background: #d04444;
+}
+
+/* Tables */
+
+.tableWrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 12px;
+}
+
+table {
+  width: 100%;
+  min-width: 550px;
+  border-collapse: collapse;
+}
+
+th {
+  background: #292929;
+  color: #f1c232;
+  font-weight: bold;
+}
+
+td,
+th {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid #444;
+  font-size: 14px;
+}
+
+tbody tr:hover {
+  background: #292929;
+}
+
+/* Reports */
+
+#ordersReports {
+  margin-top: 20px;
+}
+
+#reportRange {
+  color: #f1c232;
+  font-weight: bold;
+}
+
+.reportStats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.reportStats article {
+  background: #292929;
+  padding: 16px;
+  border-radius: 9px;
+  display: grid;
+  gap: 8px;
+}
+
+.reportStats b {
+  font-size: 25px;
+  color: #f1c232;
+}
+
+.reportStats span {
+  color: #bbb;
+}
+
+/* Messages */
+
+#message,
+#driverMessage,
+#deliveryMessage,
+#reportMessage {
+  color: #f1c232;
+  min-height: 20px;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.hint {
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+small,
+.muted {
+  color: #aaa;
+}
+
+/* Mobile view */
+
+@media (max-width: 650px) {
+  header {
+    padding: 14px;
+  }
+
+  header img {
+    width: 50px;
+    height: 50px;
+  }
+
+  header h1 {
+    font-size: 21px;
+  }
+
+  main {
+    margin: 16px auto;
+    padding: 0 10px;
+  }
+
+  .panel {
+    padding: 14px;
+  }
+
+  .stats {
+    flex-direction: column;
+  }
+
+  .stats article {
+    width: 100%;
+  }
+
+  .toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .formgrid {
+    grid-template-columns: 1fr;
+  }
+
+  button {
+    max-width: 100%;
+  }
+
+  .reportStats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
