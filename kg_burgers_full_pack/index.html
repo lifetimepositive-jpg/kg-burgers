@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <title>KG BURGERS Admin</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+<header>
+  <img id="brandLogo" src="https://raw.githubusercontent.com/lifetimepositive-jpg/kg-burgers/main/kg_burgers_full_pack/assets/kg-burgers-logo.jpg" alt="KG BURGERS logo" onerror="this.style.display='none'">
+  <div><h1>KG BURGERS</h1><p>Delivery Admin</p></div>
+</header>
+<main>
+  <section id="loginCard" class="panel login-panel">
+    <h2>Admin Login</h2>
+    <input id="email" type="email" autocomplete="username" placeholder="Admin email">
+    <input id="password" type="password" autocomplete="current-password" placeholder="Password">
+    <button id="loginBtn">Sign in</button><p id="message" role="status"></p>
+  </section>
+  <section id="dashboard" class="hidden">
+    <div class="toolbar"><h2>Dashboard</h2><button id="logoutBtn" class="secondary">Sign out</button></div>
+    <div class="stats">
+      <article><b id="driverCount">—</b><span>Drivers</span></article>
+      <article><b id="activeCount">—</b><span>Active duties</span></article>
+      <article><b id="deliveryCount">—</b><span>Open deliveries</span></article>
+    </div>
+    <section class="panel"><h3>LIVE DRIVER TRACKING</h3><p id="trackingMessage">Loading driver locations...</p><div id="liveMap"></div><h4>Driver Locations</h4><div class="tableWrap" id="liveDriverList">Loading...</div></section>
+    <section class="panel"><h3>GPS HISTORY</h3><p class="hint">Select a rider and date range to view saved GPS points.</p>
+      <div class="formgrid"><select id="historyDriver"><option value="">Choose rider</option></select><input type="date" id="historyStart"><input type="date" id="historyEnd"></div>
+      <button id="loadHistoryBtn">Load GPS History</button><p id="historyMessage" role="status"></p><div id="historyMap"></div><div class="tableWrap" id="historyList"></div>
+    </section>
+    <section class="panel"><h3>Add Delivery Rider</h3><p class="hint">Create a new rider login account. Use a unique email and a password with at least 8 characters.</p>
+      <div class="formgrid"><input id="driverName" placeholder="Rider full name"><input id="driverPhone" placeholder="Phone number"><input id="driverEmail" type="email" placeholder="Rider email"><input id="driverPassword" type="password" autocomplete="new-password" placeholder="Temporary password (min 8 characters)"><select id="driverLanguage"><option value="en">English</option><option value="si">Sinhala</option></select></div>
+      <button id="addDriverBtn" type="button">Add Rider</button><p id="driverMessage" role="status"></p>
+    </section>
+    <section class="panel"><h3>Delivery Riders</h3><div class="tableWrap" id="driversList">Loading...</div></section>
+    <section class="panel"><h3>Create Delivery</h3><div class="formgrid"><input id="customerName" placeholder="Customer name"><input id="customerPhone" placeholder="Phone"><input id="deliveryAddress" placeholder="Delivery address"><select id="driverSelect"><option value="">Choose rider</option></select></div><button id="createDelivery">Create delivery</button><p id="deliveryMessage" role="status"></p></section>
+    <section class="panel" id="ordersReports"><h3>Orders Reports</h3>
+      <div class="formgrid"><select id="reportPeriod"><option value="daily">Daily Report</option><option value="weekly">Weekly Report</option><option value="monthly">Monthly Report</option><option value="custom">Custom Date Range</option></select><input type="date" id="reportStart"><input type="date" id="reportEnd"></div>
+      <button id="generateReport">Generate Report</button> <button id="exportReport" disabled>Download CSV</button><p id="reportMessage" role="status"></p><p id="reportRange"></p>
+      <div class="reportStats"><article><b id="reportTotal">0</b><span>Total Orders</span></article><article><b id="reportDelivered">0</b><span>Delivered</span></article><article><b id="reportPending">0</b><span>Pending</span></article><article><b id="reportCancelled">0</b><span>Cancelled</span></article></div>
+      <h4>Driver-wise Orders</h4><div id="driverReport"></div><h4>Order Details</h4><div id="orderReport"></div>
+    </section>
+    <section class="panel"><h3>Deliveries</h3><div class="tableWrap" id="deliveriesList">Loading...</div></section>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body></html>
