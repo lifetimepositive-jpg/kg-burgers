@@ -29,41 +29,45 @@ header img {
   object-fit: contain;
 }
 
-
+/* 1. BURGERS සඳහා Breaking Font එක */
 @font-face {
-  font-family: 'CustomBreaking';
-  src: url('fonts/HeadlinerNo45.ttf') format('truetype'); /* Download කළ file නම දෙන්න */
+  font-family: 'BreakingFont';
+  src: url('fonts/Breaking.ttf') format('truetype'); /* ඔබේ .ttf file නම හරියටම දෙන්න */
 }
 
+/* 2. KG සඳහා Bold Metal Font එක */
 @font-face {
-  font-family: 'CustomBrush';
-  src: url('fonts/DryBrush.ttf') format('truetype'); /* Download කළ file නම දෙන්න */
+  font-family: 'BoldMetal';
+  src: url('fonts/Bold Metal - Personal Use.otf') format('opentype'); /* ඔබේ .otf file නම හරියටම දෙන්න */
 }
 
+/* "BURGERS" කොටස සඳහා */
 .brand-logo {
-  font-family: 'CustomBreaking', sans-serif;
-  color: #f5b800;
+  font-family: 'BreakingFont', sans-serif;
+  color: #f5b800; /* කහ පැහැය */
   font-size: 4.8rem;
   letter-spacing: 3px;
-  text-transform: uppercase;
+  text-transform: uppercase; /* Breaking font එක caps-only බැවින් */
   position: relative;
   display: inline-block;
   margin-top: 35px;
   line-height: 1;
 }
 
+/* "KG" කොටස සඳහා */
 .brand-logo .kg {
-  font-family: 'CustomBrush', cursive;
-  color: #ffffff;
-  font-size: 4rem;
+  font-family: 'BoldMetal', cursive;
+  color: #ffffff; /* සුදු පැහැය */
+  font-size: 4.5rem;
+  font-weight: normal;
+  text-transform: lowercase; /* Bold Metal font එක lowercase-only බැවින් */
   position: absolute;
-  top: -30px;
-  left: -10px;
+  top: -32px;
+  left: -12px;
   transform: rotate(-10deg);
   text-shadow: 2px 4px 8px rgba(0, 0, 0, 0.95);
   pointer-events: none;
 }
-
 main {
   max-width: 1200px;
   margin: 28px auto;
