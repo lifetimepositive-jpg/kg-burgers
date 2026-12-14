@@ -29,53 +29,86 @@ header img {
   object-fit: contain;
 }
 
-/* KG BURGERS BRAND TITLE */
 
+/* NELYX BRUSH FONT */
+@font-face {
+    font-family: "NelyxBrush";
+    src: url("assets/fonts/NelyxBrush.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* KG BURGERS BRAND TITLE */
 .kg-brand-title {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    line-height: 0.85;
-    text-align: center;
-    margin: 15px auto;
+    width: fit-content;
+    margin: 55px auto 35px;
+    line-height: 0.9;
 }
 
+/* KG - WHITE BRUSH */
 .kg-text {
-    font-family: "Brush Script MT", cursive;
-    font-size: 65px;
-    font-weight: 900;
-    font-style: italic;
-    color: #ffffff;
-    text-shadow: 2px 3px 4px #555;
-    letter-spacing: -5px;
+    position: absolute;
     z-index: 2;
+    top: -43px;
+    left: -17px;
+
+    font-family: "NelyxBrush", cursive;
+    font-size: 83px;
+    font-weight: normal;
+    color: #fff;
+
+    letter-spacing: -5px;
+    white-space: nowrap;
+    transform: rotate(-9deg);
+
+    text-shadow: 2px 3px 4px #000;
 }
 
+/* BURGERS - GOLD BOLD */
 .burgers-text {
-    font-family: "Impact", "Arial Narrow", sans-serif;
-    font-size: 48px;
+    position: relative;
+    z-index: 1;
+
+    font-family: Impact, "Arial Narrow", sans-serif;
+    font-size: 52px;
     font-weight: 900;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
+
     color: #ffbd00;
     -webkit-text-stroke: 1px #171000;
+
     text-shadow:
-        3px 4px 0 #000000,
+        3px 4px 0 #000,
         0 0 8px rgba(255, 190, 0, 0.4);
+
     text-transform: uppercase;
+    white-space: nowrap;
 }
 
-/* Mobile responsive */
-
+/* MOBILE */
 @media (max-width: 600px) {
+    .kg-brand-title {
+        margin-top: 48px;
+        margin-bottom: 30px;
+    }
+
     .kg-text {
-        font-size: 52px;
+        font-size: 65px;
+        top: -34px;
+        left: -13px;
     }
 
     .burgers-text {
-        font-size: 38px;
+        font-size: 40px;
     }
 }
+
+
 main {
   max-width: 1200px;
   margin: 28px auto;
