@@ -1,4 +1,4 @@
-
+@import url('https://googleapis.com');
 :root {
   font-family: Arial, sans-serif;
   color: #f5f5f5;
@@ -29,7 +29,6 @@ header img {
   object-fit: contain;
 }
 
-@import url('https://googleapis.com');
 
 /* සම්පූර්ණ h1 එක සඳහා ("BURGERS" කොටසට අදාළ වේ) */
 .brand-logo {
