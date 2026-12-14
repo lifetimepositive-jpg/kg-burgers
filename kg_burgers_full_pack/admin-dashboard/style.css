@@ -29,44 +29,64 @@ header img {
   object-fit: contain;
 }
 
-/* 1. BURGERS සඳහා Breaking Font එක */
-@font-face {
-  font-family: 'BreakingFont';
-  src: url('fonts/Breaking.ttf') format('truetype'); /* ඔබේ .ttf file නම හරියටම දෙන්න */
+.logo {
+  display: inline-flex;
+  align-items: center; /* කොටස් දෙකම එකම මට්ටමක තියන්න (යටින් පේළියට ඕන නම් 'baseline' දාන්න) */
+  gap: 8px; /* KG සහ BURGERS අතර පරතරය */
 }
 
-/* 2. KG සඳහා Bold Metal Font එක */
-@font-face {
-  font-family: 'BoldMetal';
-  src: url('fonts/Bold Metal - Personal Use.otf') format('opentype'); /* ඔබේ .otf file නම හරියටම දෙන්න */
-}
-
-/* "BURGERS" කොටස සඳහා */
-.brand-logo {
-  font-family: 'BreakingFont', sans-serif;
-  color: #f5b800; /* කහ පැහැය */
-  font-size: 4.8rem;
-  letter-spacing: 3px;
-  text-transform: uppercase; /* Breaking font එක caps-only බැවින් */
-  position: relative;
+/* KG කොටසට (Brush Style) */
+.kg-part {
+  font-family: 'Permanent Marker', cursive;
+  font-size: 48px;
+  color: #e63946; /* ඔබට කැමති පාටක් දාන්න */
   display: inline-block;
-  margin-top: 35px;
+  transform: skewX(-10deg); /* පින්තූරයේ වගේ අකුරු ඇල කරන්න */
   line-height: 1;
 }
 
-/* "KG" කොටස සඳහා */
-.brand-logo .kg {
-  font-family: 'BoldMetal', cursive;
-  color: #ffffff; /* සුදු පැහැය */
-  font-size: 4.5rem;
+/* BURGERS කොටසට (වෙනම Style එකක්) */
+.burgers-part {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 32px;
+  color: #1d3557; /* ඔබට කැමති පාටක් දාන්න */
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* 1. Download කරගත් Breaking Font එක CSS වලට හඳුන්වා දීම */
+@font-face {
+  font-family: 'BreakingFont';
+  src: url('fonts/Breaking.ttf') format('truetype'); /* ඔබේ file එකේ නම වෙනස් නම් මෙතන නිවැරදි කරන්න */
   font-weight: normal;
-  text-transform: lowercase; /* Bold Metal font එක lowercase-only බැවින් */
-  position: absolute;
-  top: -32px;
-  left: -12px;
-  transform: rotate(-10deg);
-  text-shadow: 2px 4px 8px rgba(0, 0, 0, 0.95);
-  pointer-events: none;
+  font-style: normal;
+}
+
+/* 2. Logo එකේ සැකැස්ම */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 3. KG කොටස (Brush Style) */
+.kg-part {
+  font-family: 'Permanent Marker', cursive;
+  font-size: 52px;
+  color: #e63946;
+  display: inline-block;
+  transform: skewX(-10deg);
+  line-height: 1;
+}
+
+/* 4. BURGERS කොටස (Breaking Font) */
+.burgers-part {
+  font-family: 'BreakingFont', sans-serif;
+  font-size: 46px;
+  color: #1d3557;
+  letter-spacing: 2px;
+  text-transform: uppercase; /* Breaking font එකේ තියෙන්නේ Capital අකුරු පමණයි */
 }
 main {
   max-width: 1200px;
