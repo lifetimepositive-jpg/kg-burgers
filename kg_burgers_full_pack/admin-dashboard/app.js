@@ -147,7 +147,7 @@ trackingTimer = setInterval(() => {
         is_active,
         created_at,
         profiles(full_name,phone,is_active),
-        vehicles(registration_no)
+        vehicles(vehicle_number)
       `)
       .order("created_at", { ascending: false });
 
