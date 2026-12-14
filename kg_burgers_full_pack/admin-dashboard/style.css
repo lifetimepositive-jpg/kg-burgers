@@ -30,12 +30,21 @@ header img {
 }
 
 
-/* "BURGERS" කොටස (Tall / Condensed Sans-Serif) */
+@font-face {
+  font-family: 'CustomBreaking';
+  src: url('fonts/HeadlinerNo45.ttf') format('truetype'); /* Download කළ file නම දෙන්න */
+}
+
+@font-face {
+  font-family: 'CustomBrush';
+  src: url('fonts/DryBrush.ttf') format('truetype'); /* Download කළ file නම දෙන්න */
+}
+
 .brand-logo {
-  font-family: 'Anton', sans-serif;
-  color: #f5b800; /* කහ පැහැය */
-  font-size: 4.5rem;
-  letter-spacing: 2px;
+  font-family: 'CustomBreaking', sans-serif;
+  color: #f5b800;
+  font-size: 4.8rem;
+  letter-spacing: 3px;
   text-transform: uppercase;
   position: relative;
   display: inline-block;
@@ -43,19 +52,18 @@ header img {
   line-height: 1;
 }
 
-/* "KG" කොටස (Dry-brush calligraphy / Graffiti style) */
 .brand-logo .kg {
-  font-family: 'Road Rage', cursive;
-  color: #ffffff; /* සුදු පැහැය */
-  font-size: 4.5rem;
-  font-weight: 400;
+  font-family: 'CustomBrush', cursive;
+  color: #ffffff;
+  font-size: 4rem;
   position: absolute;
-  top: -34px;
-  left: -12px;
+  top: -30px;
+  left: -10px;
   transform: rotate(-10deg);
   text-shadow: 2px 4px 8px rgba(0, 0, 0, 0.95);
   pointer-events: none;
 }
+
 main {
   max-width: 1200px;
   margin: 28px auto;
