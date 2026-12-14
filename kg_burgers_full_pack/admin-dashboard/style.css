@@ -29,12 +29,32 @@ header img {
   object-fit: contain;
 }
 
-<h1 class="brand-logo">
-  <span class="kg">KG</span> BURGERS
-</h1>
-header p {
-  margin: 4px 0;
-  color: #bbb;
+@import url('https://googleapis.com');
+
+/* සම්පූර්ණ h1 එක සඳහා ("BURGERS" කොටසට අදාළ වේ) */
+.brand-logo {
+  font-family: 'Anton', sans-serif;
+  color: #f5b800; /* කහ පැහැය */
+  font-size: 4.5rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  position: relative; /* "KG" කොටස නිසි තැන තැබීමට */
+  display: inline-block;
+  margin-top: 30px;
+  line-height: 1;
+}
+
+/* "KG" කොටස සඳහා පමණක් */
+.brand-logo .kg {
+  font-family: 'Permanent Marker', cursive;
+  color: #ffffff; /* සුදු පැහැය */
+  font-size: 3rem;
+  position: absolute;
+  top: -22px;   /* ඉහළට ගැනීමට */
+  left: -10px;  /* වම්පසට ගැනීමට */
+  transform: rotate(-10deg); /* මදක් ඇල කිරීමට */
+  text-shadow: 2px 3px 6px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
 }
 
 main {
