@@ -29,12 +29,9 @@ header img {
   object-fit: contain;
 }
 
-header h1 {
-  margin: 0;
-  color: #f1c232;
-  font-style: italic; 
-}
-
+<h1 class="brand-logo">
+  <span class="kg">KG</span> BURGERS
+</h1>
 header p {
   margin: 4px 0;
   color: #bbb;
