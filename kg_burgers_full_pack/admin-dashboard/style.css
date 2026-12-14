@@ -30,32 +30,32 @@ header img {
 }
 
 
-/* සම්පූර්ණ h1 එක සඳහා ("BURGERS" කොටසට අදාළ වේ) */
+/* "BURGERS" කොටස (Tall / Condensed Sans-Serif) */
 .brand-logo {
   font-family: 'Anton', sans-serif;
   color: #f5b800; /* කහ පැහැය */
   font-size: 4.5rem;
   letter-spacing: 2px;
   text-transform: uppercase;
-  position: relative; /* "KG" කොටස නිසි තැන තැබීමට */
+  position: relative;
   display: inline-block;
-  margin-top: 30px;
+  margin-top: 35px;
   line-height: 1;
 }
 
-/* "KG" කොටස සඳහා පමණක් */
+/* "KG" කොටස (Dry-brush calligraphy / Graffiti style) */
 .brand-logo .kg {
-  font-family: 'Permanent Marker', cursive;
+  font-family: 'Road Rage', cursive;
   color: #ffffff; /* සුදු පැහැය */
-  font-size: 3rem;
+  font-size: 4.5rem;
+  font-weight: 400;
   position: absolute;
-  top: -22px;   /* ඉහළට ගැනීමට */
-  left: -10px;  /* වම්පසට ගැනීමට */
-  transform: rotate(-10deg); /* මදක් ඇල කිරීමට */
-  text-shadow: 2px 3px 6px rgba(0, 0, 0, 0.9);
+  top: -34px;
+  left: -12px;
+  transform: rotate(-10deg);
+  text-shadow: 2px 4px 8px rgba(0, 0, 0, 0.95);
   pointer-events: none;
 }
-
 main {
   max-width: 1200px;
   margin: 28px auto;
