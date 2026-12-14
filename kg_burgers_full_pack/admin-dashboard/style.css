@@ -1,4 +1,4 @@
-@import url('https://googleapis.com');
+
 :root {
   font-family: Arial, sans-serif;
   color: #f5f5f5;
@@ -29,64 +29,52 @@ header img {
   object-fit: contain;
 }
 
-.logo {
-  display: inline-flex;
-  align-items: center; /* කොටස් දෙකම එකම මට්ටමක තියන්න (යටින් පේළියට ඕන නම් 'baseline' දාන්න) */
-  gap: 8px; /* KG සහ BURGERS අතර පරතරය */
+/* KG BURGERS BRAND TITLE */
+
+.kg-brand-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 0.85;
+    text-align: center;
+    margin: 15px auto;
 }
 
-/* KG කොටසට (Brush Style) */
-.kg-part {
-  font-family: 'Permanent Marker', cursive;
-  font-size: 48px;
-  color: #e63946; /* ඔබට කැමති පාටක් දාන්න */
-  display: inline-block;
-  transform: skewX(-10deg); /* පින්තූරයේ වගේ අකුරු ඇල කරන්න */
-  line-height: 1;
+.kg-text {
+    font-family: "Brush Script MT", cursive;
+    font-size: 65px;
+    font-weight: 900;
+    font-style: italic;
+    color: #ffffff;
+    text-shadow: 2px 3px 4px #555;
+    letter-spacing: -5px;
+    z-index: 2;
 }
 
-/* BURGERS කොටසට (වෙනම Style එකක්) */
-.burgers-part {
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 800;
-  font-size: 32px;
-  color: #1d3557; /* ඔබට කැමති පාටක් දාන්න */
-  letter-spacing: 2px;
-  text-transform: uppercase;
+.burgers-text {
+    font-family: "Impact", "Arial Narrow", sans-serif;
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #ffbd00;
+    -webkit-text-stroke: 1px #171000;
+    text-shadow:
+        3px 4px 0 #000000,
+        0 0 8px rgba(255, 190, 0, 0.4);
+    text-transform: uppercase;
 }
 
-/* 1. Download කරගත් Breaking Font එක CSS වලට හඳුන්වා දීම */
-@font-face {
-  font-family: 'BreakingFont';
-  src: url('fonts/Breaking.ttf') format('truetype'); /* ඔබේ file එකේ නම වෙනස් නම් මෙතන නිවැරදි කරන්න */
-  font-weight: normal;
-  font-style: normal;
-}
+/* Mobile responsive */
 
-/* 2. Logo එකේ සැකැස්ම */
-.logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
+@media (max-width: 600px) {
+    .kg-text {
+        font-size: 52px;
+    }
 
-/* 3. KG කොටස (Brush Style) */
-.kg-part {
-  font-family: 'Permanent Marker', cursive;
-  font-size: 52px;
-  color: #e63946;
-  display: inline-block;
-  transform: skewX(-10deg);
-  line-height: 1;
-}
-
-/* 4. BURGERS කොටස (Breaking Font) */
-.burgers-part {
-  font-family: 'BreakingFont', sans-serif;
-  font-size: 46px;
-  color: #1d3557;
-  letter-spacing: 2px;
-  text-transform: uppercase; /* Breaking font එකේ තියෙන්නේ Capital අකුරු පමණයි */
+    .burgers-text {
+        font-size: 38px;
+    }
 }
 main {
   max-width: 1200px;
